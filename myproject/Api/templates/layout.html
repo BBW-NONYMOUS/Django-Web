@@ -37,7 +37,7 @@
           <ul class="nav-links" role="list">
             <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a></li>
             <li><a href="/about" class="nav-link {% if '/about' in request.path %}active{% endif %}">About</a></li>
-            <li><a href="/posts" class="nav-link {% if '/posts' in request.path %}active{% endif %}">Posts</a></li>
+            <li><a href="{% url "posts_list" %}" class="nav-link {% if '/posts' in request.path %}active{% endif %}">Posts</a></li>
           </ul>
           <a class="nav-cta" href="/posts">Explore <span class="arrow">→</span></a>
         </div>

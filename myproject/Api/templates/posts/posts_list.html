@@ -8,6 +8,36 @@
 
 {% block content %}
     <h1>Post List</h1>
+    <section>
+        {%  for post in posts%}
+            <article>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+            </article>
+        {% endfor %}
+
+        {% for reservation in reservations%}
+            <article>
+                <h2>{{ reservation.name }}</h2>
+                <p>{{ reservation.email }}</p>
+                <p>{{ reservation.date }}</p>
+            </article>
+        {% endfor %}
+    </section>
+
+    <section>
+        {% for page in pages %}
+            <article>
+                <h2>
+                    <a href="{% url "post_page" slug=page.slug %}">
+                        {{ page.title }}
+                    </a>
+                </h2>
+                <p>{{ page.content }}</p>
+            </article>
+        {% endfor %}
+    </section>
     <p>Browse your Django posts from this page.</p>
 {% endblock %}
+
 
